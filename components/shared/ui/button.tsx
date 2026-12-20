@@ -5,33 +5,34 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
 
 const buttonVariants = cva(
-  'inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50',
+  'inline-flex items-center justify-center whitespace-nowrap rounded-[6px] text-xs font-semibold ring-offset-background transition-all duration-150 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D0FF24]/40 focus-visible:ring-offset-1 disabled:pointer-events-none disabled:opacity-50',
   {
     variants: {
       variant: {
         default:
-          'bg-primary-300/70 text-primary-foreground hover:bg-primary-300/90 dark:bg-primary-700 dark:hover:bg-primary-700/90',
+          'bg-[#B4E500] text-[#111827] hover:bg-[#A9D900] dark:bg-[#D5FF24] dark:text-[#101013] dark:hover:bg-[#C8F51A] shadow-xs',
         destructive:
-          'bg-destructive text-destructive-foreground hover:bg-destructive/90',
+          'bg-[#EF4444] text-white hover:bg-[#DC2626] dark:bg-[#351517] dark:text-[#F87171] dark:border dark:border-[#EF4444]/30 dark:hover:bg-[#491C1F]',
         outline:
-          'border border-input bg-background hover:bg-accent hover:text-accent-foreground',
+          'border border-[#E5E7EB] bg-white text-[#111827] hover:bg-[#F1F5F9] dark:border-[#292930] dark:bg-[#1C1C21] dark:text-[#F8FAFC] dark:hover:bg-[#25252B]',
         outlinePrimary:
-          'border border-primary-300 dark:border-primary-900 hover:bg-primary-100/50 dark:hover:bg-primary-900',
+          'border border-[#A9D900] text-[#455C00] hover:bg-[#EDFFC2]/40 dark:border-[#D5FF24]/40 dark:text-[#D5FF24] dark:hover:bg-[#D5FF24]/10',
         outlineSecondary:
-          'border border-secondary-300 dark:border-secondary-900  hover:bg-secondary-100/50 dark:hover:bg-secondary-900',
+          'border border-[#CBD5E1] text-[#334155] hover:bg-[#F1F5F9] dark:border-[#303038] dark:text-[#A1A1AA] dark:hover:bg-[#25252B]',
         primary:
-          'bg-primary-300/70 text-primary-foreground hover:bg-primary-300/90 dark:bg-primary-700 dark:hover:bg-primary-700/90',
+          'bg-[#B4E500] text-[#111827] hover:bg-[#A9D900] dark:bg-[#D5FF24] dark:text-[#101013] dark:hover:bg-[#C8F51A] shadow-xs',
         secondary:
-          'bg-secondary-300/70 text-secondary-foreground hover:bg-secondary-300/90 dark:bg-secondary-700 dark:hover:bg-secondary-700/90',
-        ghost: 'hover:bg-accent hover:text-accent-foreground',
-        link: 'text-primary underline-offset-4 hover:underline',
+          'border border-[#E5E7EB] bg-[#F8FAFC] text-[#111827] hover:bg-[#F1F5F9] dark:border-[#292930] dark:bg-[#1C1C21] dark:text-[#F8FAFC] dark:hover:bg-[#25252B]',
+        ghost:
+          'text-[#64748B] hover:bg-[#F1F5F9] hover:text-[#111827] dark:text-[#A1A1AA] dark:hover:bg-[#25252B] dark:hover:text-[#F8FAFC]',
+        link: 'text-[#648400] dark:text-[#D5FF24] underline-offset-4 hover:underline',
       },
       size: {
-        default: 'h-10 px-4 py-2',
-        sm: 'h-9 rounded-md px-3',
-        lg: 'h-11 rounded-md px-8',
-        xl: 'h-12 rounded-md px-6 sm:px-10 text-md',
-        icon: 'h-10 w-10',
+        default: 'h-9 px-3.5 py-2',
+        sm: 'h-8 rounded-[6px] px-3 text-xs',
+        lg: 'h-10 rounded-[7px] px-5 text-sm',
+        xl: 'h-11 rounded-[8px] px-6 text-sm',
+        icon: 'h-8 w-8 rounded-[7px]',
       },
     },
     defaultVariants: {

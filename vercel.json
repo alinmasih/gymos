@@ -1,0 +1,18 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "nextjs",
+  "functions": {
+    "app/api/members/import/route.ts": {
+      "maxDuration": 30
+    },
+    "app/api/members/import/preview/route.ts": {
+      "maxDuration": 20
+    },
+    "app/api/webhooks/razorpay/route.ts": {
+      "maxDuration": 15
+    },
+    "app/api/receipts/[id]/pdf/route.ts": {
+      "maxDuration": 15
+    }
+  }
+}

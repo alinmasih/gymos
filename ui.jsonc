@@ -1,0 +1,1076 @@
+{
+    "project": {
+        "name": "GYMOS",
+        "type": "Gym Management SaaS Dashboard",
+        "design_reference": "Uploaded dashboard screenshot",
+        "design_direction": "Premium Minimal SaaS",
+        "visual_style": [
+            "Modern",
+            "Minimal",
+            "Dark-first",
+            "Data-dense",
+            "Professional",
+            "High-contrast",
+            "Subtle depth"
+        ],
+        "design_principles": {
+            "simplicity": "Avoid unnecessary visual elements and decorative containers.",
+            "hierarchy": "Important metrics should be immediately visible.",
+            "consistency": "Maintain consistent spacing, borders, radii, and typography.",
+            "contrast": "Use lime accents sparingly to highlight important interactions.",
+            "density": "Display useful information without excessive whitespace.",
+            "responsiveness": "Preserve usability across desktop, tablet, and mobile."
+        }
+    },
+    // --------------------------------------------------
+    // 2. COLOR SYSTEM
+    // --------------------------------------------------
+    "colors": {
+        // Primary palette: Lime
+        "primary": {
+            "50": "#F7FFE0",
+            "100": "#EDFFC2",
+            "200": "#DFFF83",
+            "300": "#D5FF45",
+            "400": "#D0FF24",
+            "500": "#C8F51A",
+            "600": "#A9D900",
+            "700": "#84AD00",
+            "800": "#648400",
+            "900": "#455C00"
+        },
+        // Secondary palette: Slate
+        "secondary": {
+            "50": "#F8FAFC",
+            "100": "#F1F5F9",
+            "200": "#E2E8F0",
+            "300": "#CBD5E1",
+            "400": "#94A3B8",
+            "500": "#64748B",
+            "600": "#475569",
+            "700": "#334155",
+            "800": "#1E293B",
+            "900": "#0F172A"
+        },
+        // Neutral grayscale
+        "neutral": {
+            "white": "#FFFFFF",
+            "black": "#000000",
+            "dark": {
+                "950": "#0B0B0D",
+                "900": "#101013",
+                "850": "#141417",
+                "800": "#18181C",
+                "750": "#1C1C21",
+                "700": "#222228",
+                "650": "#292930",
+                "600": "#303038"
+            },
+            "light": {
+                "50": "#FFFFFF",
+                "100": "#FAFAFA",
+                "150": "#F7F8FA",
+                "200": "#F1F2F4",
+                "300": "#E5E7EB",
+                "400": "#D1D5DB"
+            }
+        },
+        // Semantic colors
+        "semantic": {
+            "success": {
+                "default": "#10B981",
+                "background": "#062F25",
+                "text": "#34D399"
+            },
+            "danger": {
+                "default": "#EF4444",
+                "background": "#351517",
+                "text": "#F87171"
+            },
+            "warning": {
+                "default": "#F59E0B",
+                "background": "#382A10",
+                "text": "#FBBF24"
+            },
+            "info": {
+                "default": "#0EA5E9",
+                "background": "#102B3D",
+                "text": "#38BDF8"
+            }
+        },
+        // Complex media and visual effects
+        "effects": {
+            "cardGradient": {
+                "dark": "linear-gradient(135deg, #222228 0%, #111113 100%)",
+                "light": "linear-gradient(135deg, #FFFFFF 0%, #F5F7FA 100%)"
+            },
+            "limeGradient": {
+                "dark": "linear-gradient(135deg, #D5FF24 0%, #85A900 100%)",
+                "light": "linear-gradient(135deg, #D5FF24 0%, #B4E500 100%)"
+            },
+            "cardShadowDark": "0 2px 8px rgba(0,0,0,0.18)",
+            "cardShadowLight": "0 2px 8px rgba(15,23,42,0.05)",
+            "glow": "0 0 18px rgba(208,255,36,0.12)"
+        }
+    },
+    // --------------------------------------------------
+    // 3. THEME CONFIGURATION
+    // --------------------------------------------------
+    "themes": {
+        "dark": {
+            "background": "#101013",
+            "sidebar": "#18181C",
+            "header": "#141417",
+            "surface": "#18181C",
+            "surfaceSecondary": "#1C1C21",
+            "surfaceHover": "#25252B",
+            "border": "#292930",
+            "borderSubtle": "#222228",
+            "textPrimary": "#F8FAFC",
+            "textSecondary": "#A1A1AA",
+            "textMuted": "#71717A",
+            "textInverse": "#101013",
+            "accent": "#D5FF24",
+            "accentHover": "#C8F51A",
+            "accentText": "#101013",
+            "inputBackground": "#222228",
+            "inputBorder": "#303038",
+            "chartGrid": "#292930",
+            "chartBar": "#303038",
+            "chartBarActive": "#D5FF24",
+            "tableHeader": "#18181C",
+            "tableRow": "#18181C",
+            "tableRowHover": "#222228"
+        },
+        "light": {
+            "background": "#F5F6F8",
+            "sidebar": "#FFFFFF",
+            "header": "#FFFFFF",
+            "surface": "#FFFFFF",
+            "surfaceSecondary": "#F8FAFC",
+            "surfaceHover": "#F1F5F9",
+            "border": "#E5E7EB",
+            "borderSubtle": "#F1F2F4",
+            "textPrimary": "#111827",
+            "textSecondary": "#64748B",
+            "textMuted": "#94A3B8",
+            "textInverse": "#FFFFFF",
+            "accent": "#B4E500",
+            "accentHover": "#A9D900",
+            "accentText": "#111827",
+            "inputBackground": "#FFFFFF",
+            "inputBorder": "#E2E8F0",
+            "chartGrid": "#E5E7EB",
+            "chartBar": "#D1D5DB",
+            "chartBarActive": "#B4E500",
+            "tableHeader": "#F8FAFC",
+            "tableRow": "#FFFFFF",
+            "tableRowHover": "#F8FAFC"
+        }
+    },
+    // --------------------------------------------------
+    // 4. TYPOGRAPHY
+    // --------------------------------------------------
+    "typography": {
+        "fontFamily": {
+            "primary": "Inter",
+            "fallback": "system-ui, sans-serif"
+        },
+        "weights": {
+            "regular": 400,
+            "medium": 500,
+            "semibold": 600,
+            "bold": 700
+        },
+        "scale": {
+            "display": {
+                "size": "32px",
+                "weight": 700,
+                "lineHeight": "40px"
+            },
+            "pageTitle": {
+                "size": "20px",
+                "weight": 600,
+                "lineHeight": "28px"
+            },
+            "sectionTitle": {
+                "size": "15px",
+                "weight": 600,
+                "lineHeight": "22px"
+            },
+            "cardTitle": {
+                "size": "12px",
+                "weight": 500,
+                "lineHeight": "18px"
+            },
+            "metric": {
+                "size": "26px",
+                "weight": 700,
+                "lineHeight": "32px"
+            },
+            "body": {
+                "size": "13px",
+                "weight": 400,
+                "lineHeight": "20px"
+            },
+            "small": {
+                "size": "11px",
+                "weight": 400,
+                "lineHeight": "16px"
+            },
+            "tiny": {
+                "size": "10px",
+                "weight": 400,
+                "lineHeight": "14px"
+            }
+        },
+        "rules": [
+            "Use compact typography throughout the dashboard.",
+            "Metric values should have stronger visual weight than labels.",
+            "Use muted text for supporting information.",
+            "Avoid excessive font size variations.",
+            "Use tabular numerals for financial and numerical metrics."
+        ]
+    },
+    // --------------------------------------------------
+    // 5. LAYOUT AND SPACING
+    // --------------------------------------------------
+    "layout": {
+        "applicationShell": {
+            "minHeight": "100vh",
+            "display": "flex",
+            "background": "theme.background",
+            "overflow": "hidden"
+        },
+        "sidebar": {
+            "width": "220px",
+            "minWidth": "220px",
+            "height": "100vh",
+            "position": "sticky",
+            "top": 0,
+            "padding": "16px 12px",
+            "borderRight": "1px solid theme.border",
+            "background": "theme.sidebar"
+        },
+        "main": {
+            "flex": 1,
+            "minWidth": 0,
+            "height": "100vh",
+            "overflowY": "auto"
+        },
+        "header": {
+            "height": "58px",
+            "padding": "0 20px",
+            "display": "flex",
+            "alignItems": "center",
+            "justifyContent": "space-between",
+            "borderBottom": "1px solid theme.border",
+            "background": "theme.header"
+        },
+        "content": {
+            "padding": "16px",
+            "maxWidth": "1800px",
+            "margin": "0 auto"
+        },
+        "spacing": {
+            "page": "16px",
+            "section": "16px",
+            "card": "12px",
+            "element": "8px",
+            "compact": "4px"
+        },
+        "grid": {
+            "overviewMetrics": {
+                "columns": 3,
+                "gap": "12px"
+            },
+            "dashboardMain": {
+                "columns": "0.85fr 1.65fr",
+                "gap": "12px"
+            },
+            "tables": {
+                "width": "100%",
+                "minWidth": "700px"
+            }
+        }
+    },
+    // --------------------------------------------------
+    // 6. SIDEBAR
+    // --------------------------------------------------
+    "sidebar": {
+        "brand": {
+            "position": "top",
+            "height": "32px",
+            "display": "flex",
+            "alignItems": "center",
+            "gap": "8px",
+            "logo": {
+                "size": "18px",
+                "background": "primary.400",
+                "radius": "5px"
+            },
+            "name": {
+                "text": "GYMOS",
+                "fontSize": "13px",
+                "fontWeight": 600
+            },
+            "collapseButton": {
+                "position": "right",
+                "size": "24px",
+                "style": "ghost"
+            }
+        },
+        "search": {
+            "marginTop": "12px",
+            "height": "34px",
+            "borderRadius": "7px",
+            "background": "theme.inputBackground",
+            "placeholder": "Search anything...",
+            "icon": "search"
+        },
+        "navigation": {
+            "groups": [
+                {
+                    "label": "MENU",
+                    "items": [
+                        {
+                            "name": "Dashboard",
+                            "icon": "layout-dashboard",
+                            "active": true
+                        },
+                        {
+                            "name": "Members",
+                            "icon": "users"
+                        },
+                        {
+                            "name": "Analytics",
+                            "icon": "chart-no-axes-combined"
+                        },
+                        {
+                            "name": "Transactions",
+                            "icon": "receipt"
+                        },
+                        {
+                            "name": "Memberships",
+                            "icon": "id-card"
+                        },
+                        {
+                            "name": "Attendance",
+                            "icon": "history"
+                        }
+                    ]
+                },
+                {
+                    "label": "FEATURES",
+                    "items": [
+                        {
+                            "name": "Integrations",
+                            "icon": "workflow"
+                        },
+                        {
+                            "name": "Automation",
+                            "icon": "zap"
+                        }
+                    ]
+                },
+                {
+                    "label": "TOOLS",
+                    "items": [
+                        {
+                            "name": "Settings",
+                            "icon": "settings"
+                        },
+                        {
+                            "name": "Help Center",
+                            "icon": "circle-help"
+                        }
+                    ]
+                }
+            ],
+            "groupLabel": {
+                "fontSize": "10px",
+                "fontWeight": 500,
+                "color": "theme.textMuted",
+                "marginTop": "20px",
+                "marginBottom": "8px"
+            },
+            "item": {
+                "height": "32px",
+                "padding": "0 9px",
+                "borderRadius": "6px",
+                "fontSize": "12px",
+                "gap": "9px",
+                "default": {
+                    "background": "transparent",
+                    "color": "theme.textSecondary"
+                },
+                "hover": {
+                    "background": "theme.surfaceHover",
+                    "color": "theme.textPrimary"
+                },
+                "active": {
+                    "background": "theme.surfaceHover",
+                    "color": "theme.textPrimary",
+                    "fontWeight": 500
+                }
+            }
+        },
+        "upgradeCard": {
+            "position": "bottom",
+            "padding": "12px",
+            "border": "1px solid theme.border",
+            "borderRadius": "9px",
+            "background": "theme.surfaceSecondary",
+            "title": "Upgrade Pro!",
+            "description": "Unlock more tools and features for your gym.",
+            "primaryButton": "Upgrade",
+            "secondaryAction": "Learn more",
+            "closeButton": true,
+            "iconColor": "primary.400"
+        }
+    },
+    // --------------------------------------------------
+    // 7. TOP HEADER
+    // --------------------------------------------------
+    "header": {
+        "left": {
+            "pageTitle": "Dashboard",
+            "fontSize": "13px",
+            "fontWeight": 500
+        },
+        "right": {
+            "actions": [
+                {
+                    "name": "Activity",
+                    "icon": "clock"
+                },
+                {
+                    "name": "Notifications",
+                    "icon": "bell",
+                    "showBadge": true
+                },
+                {
+                    "name": "Profile",
+                    "icon": "user-round",
+                    "opensDropdown": true
+                }
+            ]
+        },
+        "iconButton": {
+            "size": "30px",
+            "radius": "7px",
+            "background": "transparent",
+            "hoverBackground": "theme.surfaceHover"
+        }
+    },
+    // --------------------------------------------------
+    // 8. DASHBOARD OVERVIEW
+    // --------------------------------------------------
+    "dashboard": {
+        "toolbar": {
+            "height": "34px",
+            "display": "flex",
+            "justifyContent": "space-between",
+            "leftActions": [
+                {
+                    "label": "Generate Report",
+                    "icon": "file-chart-column"
+                },
+                {
+                    "label": "Export",
+                    "icon": "download"
+                }
+            ],
+            "rightActions": [
+                {
+                    "type": "search",
+                    "placeholder": "Search anything..."
+                }
+            ]
+        },
+        // Top three metric cards
+        "metricCards": {
+            "columns": 3,
+            "gap": "12px",
+            "card": {
+                "height": "72px",
+                "padding": "9px",
+                "border": "1px solid theme.border",
+                "borderRadius": "8px",
+                "background": "theme.surface",
+                "label": {
+                    "fontSize": "11px",
+                    "color": "theme.textSecondary"
+                },
+                "value": {
+                    "fontSize": "17px",
+                    "fontWeight": 700,
+                    "color": "theme.textPrimary"
+                },
+                "comparison": {
+                    "height": "21px",
+                    "background": "theme.surfaceSecondary",
+                    "fontSize": "10px",
+                    "icon": "clock"
+                }
+            },
+            "gymMetrics": [
+                {
+                    "label": "Total Members",
+                    "value": "2,450",
+                    "comparison": "vs last month"
+                },
+                {
+                    "label": "Monthly Revenue",
+                    "value": "₹2,45,000",
+                    "comparison": "vs last month"
+                },
+                {
+                    "label": "Active Memberships",
+                    "value": "1,840",
+                    "comparison": "vs last month"
+                }
+            ]
+        },
+        // Main dashboard content
+        "mainWidgets": {
+            "layout": {
+                "left": "Spending / membership insights",
+                "right": "Revenue analytics",
+                "ratio": "0.85fr 1.65fr"
+            },
+            "leftWidget": {
+                "title": "Membership Insights",
+                "primaryMetric": "1,840",
+                "description": "Active Members",
+                "subsection": {
+                    "title": "Membership Distribution",
+                    "visualization": "Horizontal segmented progress bar",
+                    "segments": [
+                        {
+                            "label": "Monthly",
+                            "percentage": 45,
+                            "color": "primary.400"
+                        },
+                        {
+                            "label": "Quarterly",
+                            "percentage": 25,
+                            "color": "primary.200"
+                        },
+                        {
+                            "label": "Half-Yearly",
+                            "percentage": 18,
+                            "color": "secondary.400"
+                        },
+                        {
+                            "label": "Yearly",
+                            "percentage": 12,
+                            "color": "secondary.200"
+                        }
+                    ],
+                    "legend": {
+                        "layout": "2-column",
+                        "showPercentage": true,
+                        "fontSize": "10px"
+                    }
+                },
+                "membershipCard": {
+                    "type": "Premium membership promotional card",
+                    "height": "100px",
+                    "borderRadius": "8px",
+                    "background": "linear-gradient(135deg, #222228, #101013)",
+                    "elements": [
+                        "Membership type",
+                        "Member name",
+                        "Membership ID",
+                        "Expiry date"
+                    ],
+                    "accent": "primary.400"
+                }
+            },
+            "rightWidget": {
+                "title": "Revenue Analytics",
+                "primaryMetric": "₹2,45,000",
+                "actions": [
+                    {
+                        "label": "Request",
+                        "icon": "arrow-down-left"
+                    },
+                    {
+                        "label": "Add Payment",
+                        "icon": "arrow-up-right",
+                        "variant": "primary"
+                    },
+                    {
+                        "label": "More",
+                        "icon": "ellipsis"
+                    }
+                ],
+                "chartControls": [
+                    "Line View",
+                    "Bar View"
+                ],
+                "chart": {
+                    "type": "Bar Chart",
+                    "orientation": "vertical",
+                    "height": "140px",
+                    "xAxis": {
+                        "label": "Month",
+                        "display": "Jan - Sep"
+                    },
+                    "yAxis": {
+                        "label": "Revenue",
+                        "display": "Currency values"
+                    },
+                    "gridLines": {
+                        "visible": true,
+                        "style": "dashed",
+                        "color": "theme.chartGrid"
+                    },
+                    "bars": {
+                        "defaultColor": "theme.chartBar",
+                        "activeColor": "primary.400",
+                        "borderRadius": "4px 4px 0 0",
+                        "highlightCurrentPeriod": true
+                    },
+                    "legend": false
+                },
+                "footer": {
+                    "icon": "clock",
+                    "text": "vs last month",
+                    "height": "22px"
+                }
+            }
+        }
+    },
+    // --------------------------------------------------
+    // 9. DATA TABLE
+    // --------------------------------------------------
+    "transactionsTable": {
+        "container": {
+            "marginTop": "12px",
+            "border": "1px solid theme.border",
+            "borderRadius": "9px",
+            "background": "theme.surface",
+            "overflow": "hidden"
+        },
+        "toolbar": {
+            "height": "42px",
+            "padding": "8px 10px",
+            "left": [
+                {
+                    "type": "search",
+                    "placeholder": "Search transactions..."
+                },
+                {
+                    "type": "filter",
+                    "label": "Processed Date",
+                    "icon": "calendar"
+                },
+                {
+                    "type": "filter",
+                    "label": "Processed Date",
+                    "icon": "calendar"
+                },
+                {
+                    "type": "dropdown",
+                    "label": "More"
+                }
+            ],
+            "right": [
+                {
+                    "label": "Import",
+                    "icon": "upload"
+                },
+                {
+                    "label": "Export",
+                    "icon": "download"
+                }
+            ]
+        },
+        "table": {
+            "columns": [
+                {
+                    "name": "Payment ID",
+                    "width": "15%"
+                },
+                {
+                    "name": "Total Amount",
+                    "width": "12%"
+                },
+                {
+                    "name": "Member",
+                    "width": "17%"
+                },
+                {
+                    "name": "Payment Period",
+                    "width": "15%"
+                },
+                {
+                    "name": "Payment Method",
+                    "width": "16%"
+                },
+                {
+                    "name": "Processed Date",
+                    "width": "14%"
+                },
+                {
+                    "name": "Status",
+                    "width": "11%"
+                }
+            ],
+            "header": {
+                "height": "32px",
+                "fontSize": "10px",
+                "fontWeight": 500,
+                "color": "theme.textSecondary",
+                "background": "theme.tableHeader",
+                "borderBottom": "1px solid theme.border"
+            },
+            "row": {
+                "height": "29px",
+                "fontSize": "11px",
+                "color": "theme.textPrimary",
+                "borderBottom": "1px solid theme.borderSubtle",
+                "hover": {
+                    "background": "theme.tableRowHover"
+                }
+            },
+            "memberCell": {
+                "display": "flex",
+                "alignItems": "center",
+                "gap": "7px",
+                "avatar": {
+                    "size": "17px",
+                    "radius": "50%"
+                }
+            },
+            "statusBadge": {
+                "height": "18px",
+                "padding": "2px 7px",
+                "borderRadius": "999px",
+                "fontSize": "9px",
+                "fontWeight": 500,
+                "variants": {
+                    "received": {
+                        "background": "semantic.success.background",
+                        "color": "semantic.success.text"
+                    },
+                    "failed": {
+                        "background": "semantic.danger.background",
+                        "color": "semantic.danger.text"
+                    },
+                    "processed": {
+                        "background": "semantic.info.background",
+                        "color": "semantic.info.text"
+                    },
+                    "pending": {
+                        "background": "semantic.warning.background",
+                        "color": "semantic.warning.text"
+                    }
+                }
+            }
+        },
+        "pagination": {
+            "height": "42px",
+            "display": "flex",
+            "justifyContent": "space-between",
+            "alignItems": "center",
+            "left": {
+                "type": "numbered-pagination",
+                "showPrevious": true,
+                "showNext": true,
+                "showEllipsis": true
+            },
+            "right": {
+                "description": "Showing 1 to 8 of 50 entries",
+                "action": "Show All"
+            }
+        }
+    },
+    // --------------------------------------------------
+    // 10. COMPONENT DESIGN RULES
+    // --------------------------------------------------
+    "components": {
+        "cards": {
+            "background": "theme.surface",
+            "border": "1px solid theme.border",
+            "borderRadius": "8px",
+            "padding": "12px"
+        },
+        "buttons": {
+            "primary": {
+                "background": "primary.400",
+                "color": "#101013",
+                "borderRadius": "6px",
+                "fontSize": "11px",
+                "fontWeight": 600,
+                "height": "32px",
+                "hover": {
+                    "background": "primary.500"
+                }
+            },
+            "secondary": {
+                "background": "theme.surfaceSecondary",
+                "color": "theme.textPrimary",
+                "border": "1px solid theme.border",
+                "borderRadius": "6px",
+                "height": "32px"
+            },
+            "ghost": {
+                "background": "transparent",
+                "color": "theme.textSecondary",
+                "hoverBackground": "theme.surfaceHover"
+            }
+        },
+        "inputs": {
+            "height": "34px",
+            "background": "theme.inputBackground",
+            "border": "1px solid theme.inputBorder",
+            "borderRadius": "6px",
+            "padding": "0 10px",
+            "fontSize": "11px",
+            "focusBorder": "primary.400",
+            "focusRing": "rgba(208,255,36,0.12)"
+        },
+        "dropdowns": {
+            "background": "theme.surface",
+            "border": "1px solid theme.border",
+            "borderRadius": "7px",
+            "shadow": "cardShadowDark",
+            "itemHeight": "32px"
+        },
+        "avatars": {
+            "size": "26px",
+            "borderRadius": "50%",
+            "fallbackBackground": "theme.surfaceHover"
+        },
+        "icons": {
+            "style": "Outline",
+            "strokeWidth": 1.8,
+            "defaultSize": "15px",
+            "smallSize": "12px",
+            "largeSize": "18px",
+            "color": "theme.textSecondary"
+        }
+    },
+    // --------------------------------------------------
+    // 11. RESPONSIVE DESIGN
+    // Tailwind CSS default breakpoints
+    // --------------------------------------------------
+    "responsive": {
+        "breakpoints": {
+            "base": "0px",
+            "sm": "640px",
+            "md": "768px",
+            "lg": "1024px",
+            "xl": "1280px",
+            "2xl": "1536px"
+        },
+        "mobile": {
+            "range": "0px - 639px",
+            "sidebar": {
+                "behavior": "Hidden by default",
+                "replacement": "Mobile navigation drawer",
+                "trigger": "Hamburger button",
+                "drawerWidth": "280px",
+                "overlay": true
+            },
+            "header": {
+                "height": "54px",
+                "padding": "0 14px",
+                "showPageTitle": true,
+                "showProfile": true,
+                "showNotifications": true
+            },
+            "content": {
+                "padding": "12px"
+            },
+            "metricCards": {
+                "columns": 1,
+                "gap": "10px"
+            },
+            "mainWidgets": {
+                "columns": 1,
+                "order": [
+                    "Membership Insights",
+                    "Revenue Analytics"
+                ]
+            },
+            "charts": {
+                "height": "180px",
+                "horizontalScroll": false
+            },
+            "tables": {
+                "behavior": "Horizontal scrolling",
+                "minWidth": "700px",
+                "toolbar": "Wrap or horizontally scroll",
+                "pagination": "Compact"
+            },
+            "upgradeCard": {
+                "show": false
+            }
+        },
+        "sm": {
+            "range": "640px - 767px",
+            "sidebar": {
+                "behavior": "Collapsible drawer"
+            },
+            "content": {
+                "padding": "14px"
+            },
+            "metricCards": {
+                "columns": 2
+            },
+            "mainWidgets": {
+                "columns": 1
+            },
+            "tables": {
+                "behavior": "Horizontal scrolling"
+            }
+        },
+        "md": {
+            "range": "768px - 1023px",
+            "sidebar": {
+                "width": "64px",
+                "minWidth": "64px",
+                "behavior": "Collapsed",
+                "showIcons": true,
+                "hideLabels": true,
+                "showLogoIcon": true
+            },
+            "content": {
+                "padding": "16px"
+            },
+            "metricCards": {
+                "columns": 3
+            },
+            "mainWidgets": {
+                "columns": 1
+            },
+            "charts": {
+                "height": "200px"
+            },
+            "tables": {
+                "behavior": "Horizontal scrolling"
+            }
+        },
+        "lg": {
+            "range": "1024px - 1279px",
+            "sidebar": {
+                "width": "190px",
+                "minWidth": "190px",
+                "behavior": "Expanded"
+            },
+            "content": {
+                "padding": "14px"
+            },
+            "metricCards": {
+                "columns": 3,
+                "gap": "10px"
+            },
+            "mainWidgets": {
+                "columns": "0.85fr 1.65fr"
+            },
+            "charts": {
+                "height": "140px"
+            },
+            "tables": {
+                "behavior": "Horizontal scrolling if necessary"
+            }
+        },
+        "xl": {
+            "range": "1280px - 1535px",
+            "sidebar": {
+                "width": "220px"
+            },
+            "content": {
+                "padding": "18px"
+            },
+            "metricCards": {
+                "columns": 3,
+                "gap": "12px"
+            },
+            "mainWidgets": {
+                "columns": "0.85fr 1.65fr"
+            },
+            "charts": {
+                "height": "170px"
+            }
+        },
+        "2xl": {
+            "range": "1536px and above",
+            "sidebar": {
+                "width": "240px"
+            },
+            "content": {
+                "padding": "24px",
+                "maxWidth": "1800px"
+            },
+            "metricCards": {
+                "columns": 3,
+                "gap": "16px"
+            },
+            "mainWidgets": {
+                "columns": "0.85fr 1.65fr"
+            },
+            "charts": {
+                "height": "220px"
+            }
+        }
+    },
+    // --------------------------------------------------
+    // 12. INTERACTION AND STATES
+    // --------------------------------------------------
+    "interactions": {
+        "navigation": {
+            "activeTransition": "150ms ease",
+            "hoverTransition": "150ms ease"
+        },
+        "buttons": {
+            "hover": "Slight background change",
+            "active": "Subtle pressed state",
+            "disabled": "Reduced opacity and disabled cursor"
+        },
+        "cards": {
+            "hover": "Subtle border or background change",
+            "avoid": "Large elevation or aggressive animations"
+        },
+        "tables": {
+            "rowHover": true,
+            "sortableColumns": true,
+            "selectableRows": true,
+            "pagination": true
+        },
+        "loading": {
+            "style": "Skeleton loading",
+            "background": "theme.surfaceHover",
+            "animation": "Subtle pulse"
+        },
+        "emptyStates": {
+            "icon": "Muted outline icon",
+            "title": "No data found",
+            "description": "Contextual helpful message",
+            "action": "Optional primary action"
+        },
+        "transitions": {
+            "default": "150ms ease-in-out",
+            "drawer": "200ms ease-in-out",
+            "theme": "200ms ease"
+        }
+    },
+    // --------------------------------------------------
+    // 13. ACCESSIBILITY
+    // --------------------------------------------------
+    "accessibility": {
+        "requirements": [
+            "Maintain readable text contrast.",
+            "Provide visible keyboard focus states.",
+            "All icon-only buttons must have accessible labels.",
+            "Do not communicate statuses using color alone.",
+            "Ensure dropdowns and dialogs are keyboard accessible.",
+            "Respect reduced-motion preferences.",
+            "Maintain usable touch targets on mobile."
+        ]
+    }
+}

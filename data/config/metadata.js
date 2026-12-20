@@ -1,11 +1,11 @@
 const metadata = {
-  title: 'Mevolut | Simple B2C Fintech for your Money',
+  title: 'GymOS | Multi-Tenant Gym Management SaaS',
   description:
-    'Manage your money the easy way with Mevolut. Track expenses, send money, and grow your savings – safely and simply. Sign up free today!',
-  domain: 'pageai.pro',
+    'Run your fitness business effortlessly with GymOS. Manage members, free trials, membership plans, Razorpay payment links, receipts, staff, and n8n automations.',
+  domain: 'gymos.app',
   logoTitle: '',
-  businessName: 'Mevolut',
-  siteUrl: 'https://pageai.pro',
+  businessName: 'GymOS',
+  siteUrl: process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:6006',
   siteRepo: '',
   socialBanner: '/api/og',
   supportEmail: '',
@@ -19,9 +19,9 @@ const metadata = {
   facebook: '',
   threads: '',
   mastodon: '',
-  author: 'Mevolut',
+  author: 'GymOS',
   language: 'en-us',
-  theme: 'light',
+  theme: 'dark',
   locale: 'en-US',
 };
 
