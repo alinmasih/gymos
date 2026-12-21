@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 import { authorizeApiTenant, jsonError } from '@/lib/api/tenant-api';
+import { hasPermission } from '@/lib/auth/permissions';
 import { recordAuditLog } from '@/lib/audit';
 import { dispatchAutomationEvent } from '@/lib/integrations/n8n';
 import {
@@ -9,6 +10,7 @@ import {
   getTodayInTimezone,
   syncMemberStatus,
 } from '@/lib/memberships/lifecycle';
+import { buildMemberWritePayload, memberFormSchema } from '@/schemas/member';
 import { createTrialSchema } from '@/schemas/membership';
 
 /**
@@ -90,12 +92,105 @@ export async function POST(request: NextRequest) {
   }
 
   const supabase = await createSupabaseServerClient();
-  const { data: member } = await supabase
-    .from('members')
-    .select('id, full_name, phone, email')
-    .eq('id', parsed.data.memberId)
-    .eq('gym_id', auth.context.activeGym.id)
-    .maybeSingle();
+  let member: {
+    id: string;
+    full_name: string;
+    phone: string;
+    email: string | null;
+  } | null = null;
+
+  if (parsed.data.newMember) {
+    const canCreateMember = hasPermission({
+      role: auth.context.activeGym.role,
+      permission: 'members:create',
+      customPermissions: auth.context.activeGym.customPermissions,
+    });
+    if (!canCreateMember) {
+      return jsonError({
+        message: 'Insufficient permissions: requires members:create.',
+        status: 403,
+      });
+    }
+
+    const memberParsed = memberFormSchema.safeParse(parsed.data.newMember);
+    if (!memberParsed.success) {
+      return jsonError({
+        message:
+          memberParsed.error.issues[0]?.message ?? 'Invalid new member details.',
+        status: 400,
+      });
+    }
+
+    const memberPayload = buildMemberWritePayload({ input: memberParsed.data });
+
+    if (memberPayload.phone_normalized) {
+      const { data: dup } = await supabase
+        .from('members')
+        .select('id')
+        .eq('gym_id', auth.context.activeGym.id)
+        .eq('phone_normalized', memberPayload.phone_normalized)
+        .maybeSingle();
+
+      if (dup) {
+        return jsonError({
+          message:
+            'A member with this phone number already exists. Please select them from Existing Member.',
+          status: 409,
+        });
+      }
+    }
+
+    const { data: createdMember, error: createMemberErr } = await supabase
+      .from('members')
+      .insert({
+        ...memberPayload,
+        gym_id: auth.context.activeGym.id,
+        status: 'inactive',
+        created_by: auth.context.user.id,
+      })
+      .select('id, full_name, phone, email')
+      .single();
+
+    if (createMemberErr || !createdMember) {
+      return jsonError({
+        message: createMemberErr?.message ?? 'Unable to create member.',
+        status: 500,
+      });
+    }
+
+    member = createdMember;
+
+    await recordAuditLog({
+      gymId: auth.context.activeGym.id,
+      userId: auth.context.user.id,
+      action: 'member.created',
+      entityType: 'member',
+      entityId: createdMember.id,
+      metadata: {
+        full_name: createdMember.full_name,
+        source: 'trial_onboarding',
+      },
+    });
+
+    await dispatchAutomationEvent({
+      gymId: auth.context.activeGym.id,
+      eventType: 'member.created',
+      data: {
+        member_id: createdMember.id,
+        full_name: createdMember.full_name,
+        phone: createdMember.phone,
+        email: createdMember.email,
+      },
+    });
+  } else if (parsed.data.memberId) {
+    const { data: existingMember } = await supabase
+      .from('members')
+      .select('id, full_name, phone, email')
+      .eq('id', parsed.data.memberId)
+      .eq('gym_id', auth.context.activeGym.id)
+      .maybeSingle();
+    member = existingMember;
+  }
 
   if (!member) {
     return jsonError({ message: 'Member not found in this gym.', status: 404 });

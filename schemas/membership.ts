@@ -32,19 +32,43 @@ export const membershipPlanSchema = z.object({
 
 export const updateMembershipPlanSchema = membershipPlanSchema.partial();
 
-export const createTrialSchema = z.object({
-  memberId: z.string().uuid('Select a valid member'),
-  startDate: z
-    .string()
-    .trim()
-    .regex(isoDateRegex, 'Use YYYY-MM-DD date format'),
-  durationDays: z
-    .number()
-    .int()
-    .min(1, 'Trial duration must be at least 1 day')
-    .max(90, 'Trial duration cannot exceed 90 days'),
-  notes: z.string().trim().max(500).optional().or(z.literal('')),
-});
+export const createTrialSchema = z
+  .object({
+    memberId: z.string().uuid('Select a valid member').optional(),
+    newMember: z
+      .object({
+        fullName: z
+          .string()
+          .trim()
+          .min(2, 'Full name must be at least 2 characters')
+          .max(100, 'Full name is too long'),
+        phone: z
+          .string()
+          .trim()
+          .min(6, 'Enter a valid phone number')
+          .max(20, 'Phone number is too long'),
+        email: z
+          .string()
+          .trim()
+          .email('Enter a valid email address')
+          .optional()
+          .or(z.literal('')),
+      })
+      .optional(),
+    startDate: z
+      .string()
+      .trim()
+      .regex(isoDateRegex, 'Use YYYY-MM-DD date format'),
+    durationDays: z
+      .number()
+      .int()
+      .min(1, 'Trial duration must be at least 1 day')
+      .max(90, 'Trial duration cannot exceed 90 days'),
+    notes: z.string().trim().max(500).optional().or(z.literal('')),
+  })
+  .refine((val) => Boolean(val.memberId || val.newMember), {
+    message: 'Select an existing member or enter new member details.',
+  });
 
 export const updateTrialSchema = z.object({
   action: z.enum(['extend', 'cancel']),

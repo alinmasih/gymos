@@ -89,7 +89,13 @@ export function TrialsClient({
   const [isPending, startTransition] = useTransition();
 
   // Create form state
+  const [memberMode, setMemberMode] = useState<'new' | 'existing'>(
+    members.length === 0 ? 'new' : 'existing',
+  );
   const [memberId, setMemberId] = useState(members[0]?.id ?? '');
+  const [newFullName, setNewFullName] = useState('');
+  const [newPhone, setNewPhone] = useState('');
+  const [newEmail, setNewEmail] = useState('');
   const [startDate, setStartDate] = useState(today);
   const [durationDays, setDurationDays] = useState(defaultTrialDays);
   const [notes, setNotes] = useState('');
@@ -126,15 +132,29 @@ export function TrialsClient({
     setErrorMessage(null);
 
     startTransition(async () => {
+      const payload =
+        memberMode === 'new'
+          ? {
+              newMember: {
+                fullName: newFullName,
+                phone: newPhone,
+                email: newEmail,
+              },
+              startDate,
+              durationDays,
+              notes,
+            }
+          : {
+              memberId,
+              startDate,
+              durationDays,
+              notes,
+            };
+
       const response = await fetch('/api/trials', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          memberId,
-          startDate,
-          durationDays,
-          notes,
-        }),
+        body: JSON.stringify(payload),
       });
       const data = (await response.json()) as { error?: string };
       if (!response.ok) {
@@ -143,6 +163,9 @@ export function TrialsClient({
       }
 
       setCreateOpen(false);
+      setNewFullName('');
+      setNewPhone('');
+      setNewEmail('');
       setNotes('');
       router.refresh();
     });
@@ -246,7 +269,6 @@ export function TrialsClient({
               setErrorMessage(null);
               setCreateOpen(true);
             }}
-            disabled={members.length === 0}
           >
             <PlusIcon className="w-4 h-4 mr-1.5" />
             Create Trial
@@ -408,21 +430,81 @@ export function TrialsClient({
             </DialogDescription>
           </DialogHeader>
           <form onSubmit={handleCreateTrial} className="space-y-4">
-            <div className="space-y-1.5">
-              <label className="text-sm font-medium">Member *</label>
-              <Select value={memberId} onValueChange={setMemberId}>
-                <SelectTrigger>
-                  <SelectValue placeholder="Select member" />
-                </SelectTrigger>
-                <SelectContent>
-                  {members.map((m) => (
-                    <SelectItem key={m.id} value={m.id}>
-                      {m.full_name} ({m.member_code})
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+            <div className="grid grid-cols-2 gap-2 rounded-md bg-muted p-1">
+              <button
+                type="button"
+                onClick={() => setMemberMode('new')}
+                className={`rounded px-3 py-1.5 text-sm font-medium transition ${
+                  memberMode === 'new'
+                    ? 'bg-background shadow-sm'
+                    : 'text-muted-foreground hover:text-foreground'
+                }`}
+              >
+                New Member
+              </button>
+              <button
+                type="button"
+                disabled={members.length === 0}
+                onClick={() => setMemberMode('existing')}
+                className={`rounded px-3 py-1.5 text-sm font-medium transition disabled:opacity-50 ${
+                  memberMode === 'existing'
+                    ? 'bg-background shadow-sm'
+                    : 'text-muted-foreground hover:text-foreground'
+                }`}
+              >
+                Existing Member
+              </button>
             </div>
+
+            {memberMode === 'new' ? (
+              <div className="space-y-3">
+                <div className="space-y-1.5">
+                  <label className="text-sm font-medium">Full Name *</label>
+                  <Input
+                    value={newFullName}
+                    onChange={(e) => setNewFullName(e.target.value)}
+                    placeholder="e.g. Rahul Sharma"
+                    required
+                  />
+                </div>
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <div className="space-y-1.5">
+                    <label className="text-sm font-medium">Phone *</label>
+                    <Input
+                      value={newPhone}
+                      onChange={(e) => setNewPhone(e.target.value)}
+                      placeholder="10-digit mobile number"
+                      required
+                    />
+                  </div>
+                  <div className="space-y-1.5">
+                    <label className="text-sm font-medium">Email</label>
+                    <Input
+                      type="email"
+                      value={newEmail}
+                      onChange={(e) => setNewEmail(e.target.value)}
+                      placeholder="For automated trial emails"
+                    />
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <div className="space-y-1.5">
+                <label className="text-sm font-medium">Member *</label>
+                <Select value={memberId} onValueChange={setMemberId}>
+                  <SelectTrigger>
+                    <SelectValue placeholder="Select member" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {members.map((m) => (
+                      <SelectItem key={m.id} value={m.id}>
+                        {m.full_name} ({m.member_code})
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+            )}
 
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="space-y-1.5">
