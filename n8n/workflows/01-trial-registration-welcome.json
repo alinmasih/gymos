@@ -17,32 +17,20 @@
     },
     {
       "parameters": {
-        "conditions": {
-          "string": [
-            {
-              "value1": "={{ $json.body.event }}",
-              "operation": "equals",
-              "value2": "trial.created"
-            },
-            {
-              "value1": "={{ $json.body.data.member_email }}",
-              "operation": "isNotEmpty"
-            }
-          ]
-        }
+        "jsCode": "const body = $input.first().json.body || {};\nif (body.event === 'trial.created' && body.data?.member_email) {\n  return [{ json: body }];\n}\nreturn [];"
       },
       "id": "if-trial-created",
-      "name": "Is trial.created with email?",
-      "type": "n8n-nodes-base.if",
-      "typeVersion": 1,
+      "name": "Filter trial.created with email",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
       "position": [460, 300]
     },
     {
       "parameters": {
-        "sendTo": "={{ $json.body.data.member_email }}",
-        "subject": "=Welcome to {{ $json.body.data.gym_name || 'our gym' }} — Your Free Trial is Active!",
+        "sendTo": "={{ $json.data.member_email }}",
+        "subject": "=Welcome to {{ $json.data.gym_name || 'our gym' }} — Your Free Trial is Active!",
         "emailType": "html",
-        "message": "=<p>Hi <strong>{{ $json.body.data.member_name }}</strong>,</p><p>Welcome to <strong>{{ $json.body.data.gym_name || 'our gym' }}</strong>! Your free trial is active from <strong>{{ $json.body.data.start_date }}</strong> to <strong>{{ $json.body.data.end_date }}</strong>.</p><p>We look forward to seeing you!</p>",
+        "message": "=<p>Hi <strong>{{ $json.data.member_name }}</strong>,</p><p>Welcome to <strong>{{ $json.data.gym_name || 'our gym' }}</strong>! Your free trial is active from <strong>{{ $json.data.start_date }}</strong> to <strong>{{ $json.data.end_date }}</strong>.</p><p>We look forward to seeing you!</p>",
         "options": {}
       },
       "id": "send-gmail-welcome",
@@ -55,10 +43,10 @@
   "connections": {
     "GymOS Webhook": {
       "main": [
-        [{ "node": "Is trial.created with email?", "type": "main", "index": 0 }]
+        [{ "node": "Filter trial.created with email", "type": "main", "index": 0 }]
       ]
     },
-    "Is trial.created with email?": {
+    "Filter trial.created with email": {
       "main": [
         [{ "node": "Gmail - Trial Welcome", "type": "main", "index": 0 }]
       ]

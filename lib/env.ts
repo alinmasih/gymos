@@ -12,7 +12,7 @@ const serverEnvSchema = publicEnvSchema.extend({
   RAZORPAY_KEY_SECRET: z.string().optional(),
   RAZORPAY_WEBHOOK_SECRET: z.string().optional(),
   N8N_WEBHOOK_BASE_URL: z.string().url().optional().or(z.literal('')),
-  N8N_API_SECRET: z.string().min(16).optional().or(z.literal('')),
+  N8N_API_SECRET: z.string().min(8).optional().or(z.literal('')),
   UPSTASH_REDIS_REST_URL: z.string().url().optional().or(z.literal('')),
   UPSTASH_REDIS_REST_TOKEN: z.string().optional(),
 });

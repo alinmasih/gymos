@@ -17,32 +17,20 @@
     },
     {
       "parameters": {
-        "conditions": {
-          "string": [
-            {
-              "value1": "={{ $json.body.event }}",
-              "operation": "equals",
-              "value2": "payment.successful"
-            },
-            {
-              "value1": "={{ $json.body.data.member_email }}",
-              "operation": "isNotEmpty"
-            }
-          ]
-        }
+        "jsCode": "const body = $input.first().json.body || {};\nif (body.event === 'payment.successful' && body.data?.member_email) {\n  return [{ json: body }];\n}\nreturn [];"
       },
       "id": "if-payment-successful",
-      "name": "Is payment.successful with email?",
-      "type": "n8n-nodes-base.if",
-      "typeVersion": 1,
+      "name": "Filter payment.successful with email",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
       "position": [460, 300]
     },
     {
       "parameters": {
-        "sendTo": "={{ $json.body.data.member_email }}",
-        "subject": "=Payment Confirmed — {{ $json.body.data.currency }} {{ $json.body.data.amount }} ({{ $json.body.data.gym_name || 'GymOS' }})",
+        "sendTo": "={{ $json.data.member_email }}",
+        "subject": "=Payment Confirmed — {{ $json.data.currency }} {{ $json.data.amount }} ({{ $json.data.gym_name || 'GymOS' }})",
         "emailType": "html",
-        "message": "=<p>Hi <strong>{{ $json.body.data.member_name || 'Member' }}</strong>,</p><p>Thank you! We received your payment of <strong>{{ $json.body.data.currency }} {{ $json.body.data.amount }}</strong> at <strong>{{ $json.body.data.gym_name || 'our gym' }}</strong>.</p><p><a href=\"{{ $json.body.data.receipt_url || 'https://gymos.alinmasih.site/receipts' }}\">View / Download Your Receipt</a></p>",
+        "message": "=<p>Hi <strong>{{ $json.data.member_name || 'Member' }}</strong>,</p><p>Thank you! We received your payment of <strong>{{ $json.data.currency }} {{ $json.data.amount }}</strong> at <strong>{{ $json.data.gym_name || 'our gym' }}</strong>.</p><p><a href=\"{{ $json.data.receipt_url || 'https://gymos.alinmasih.site/receipts' }}\">View / Download Your Receipt</a></p>",
         "options": {}
       },
       "id": "gmail-payment-receipt",
@@ -55,10 +43,10 @@
   "connections": {
     "GymOS Payment Webhook": {
       "main": [
-        [{ "node": "Is payment.successful with email?", "type": "main", "index": 0 }]
+        [{ "node": "Filter payment.successful with email", "type": "main", "index": 0 }]
       ]
     },
-    "Is payment.successful with email?": {
+    "Filter payment.successful with email": {
       "main": [
         [{ "node": "Gmail - Payment Confirmation", "type": "main", "index": 0 }]
       ]
