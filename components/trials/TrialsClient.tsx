@@ -104,9 +104,13 @@ export function TrialsClient({
     'offline_paid' | 'online_pending'
   >('offline_paid');
 
-  const filtered = trials.filter((trial) =>
-    statusFilter === 'all' ? true : trial.effective_status === statusFilter,
-  );
+  const filtered = trials.filter((trial) => {
+    if (statusFilter === 'all') return true;
+    if (statusFilter === 'no_response') {
+      return trial.follow_up_status === 'no_response';
+    }
+    return trial.effective_status === statusFilter;
+  });
 
   const previewEndDate =
     startDate && durationDays > 0
@@ -230,6 +234,7 @@ export function TrialsClient({
             <SelectItem value="upcoming">Upcoming</SelectItem>
             <SelectItem value="active">Active</SelectItem>
             <SelectItem value="expired">Expired</SelectItem>
+            <SelectItem value="no_response">Did Not Respond</SelectItem>
             <SelectItem value="converted">Converted</SelectItem>
             <SelectItem value="cancelled">Cancelled</SelectItem>
           </SelectContent>
@@ -304,12 +309,29 @@ export function TrialsClient({
                       <TableCell>{trial.start_date}</TableCell>
                       <TableCell>{trial.end_date}</TableCell>
                       <TableCell>
-                        <Badge
-                          variant="outline"
-                          className={TRIAL_BADGE_STYLE[trial.effective_status]}
-                        >
-                          {trial.effective_status}
-                        </Badge>
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <Badge
+                            variant="outline"
+                            className={TRIAL_BADGE_STYLE[trial.effective_status]}
+                          >
+                            {trial.effective_status}
+                          </Badge>
+                          {trial.follow_up_status === 'no_response' ? (
+                            <Badge
+                              variant="outline"
+                              className="bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-500/30"
+                            >
+                              Did not respond ({trial.follow_up_count}/5)
+                            </Badge>
+                          ) : trial.follow_up_status === 'awaiting_response' ? (
+                            <Badge
+                              variant="outline"
+                              className="bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/30"
+                            >
+                              Awaiting response
+                            </Badge>
+                          ) : null}
+                        </div>
                       </TableCell>
                       <TableCell className="text-sm text-gray-500 max-w-[200px] truncate">
                         {trial.notes ?? '—'}

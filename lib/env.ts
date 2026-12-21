@@ -12,6 +12,7 @@ const serverEnvSchema = publicEnvSchema.extend({
   RAZORPAY_KEY_SECRET: z.string().optional(),
   RAZORPAY_WEBHOOK_SECRET: z.string().optional(),
   N8N_WEBHOOK_BASE_URL: z.string().url().optional().or(z.literal('')),
+  N8N_API_SECRET: z.string().min(16).optional().or(z.literal('')),
   UPSTASH_REDIS_REST_URL: z.string().url().optional().or(z.literal('')),
   UPSTASH_REDIS_REST_TOKEN: z.string().optional(),
 });
@@ -59,6 +60,7 @@ export function getServerEnv(): ServerEnv {
     RAZORPAY_KEY_SECRET: process.env.RAZORPAY_KEY_SECRET,
     RAZORPAY_WEBHOOK_SECRET: process.env.RAZORPAY_WEBHOOK_SECRET,
     N8N_WEBHOOK_BASE_URL: process.env.N8N_WEBHOOK_BASE_URL,
+    N8N_API_SECRET: process.env.N8N_API_SECRET,
     UPSTASH_REDIS_REST_URL: process.env.UPSTASH_REDIS_REST_URL,
     UPSTASH_REDIS_REST_TOKEN: process.env.UPSTASH_REDIS_REST_TOKEN,
   });

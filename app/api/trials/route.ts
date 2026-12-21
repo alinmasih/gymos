@@ -92,7 +92,7 @@ export async function POST(request: NextRequest) {
   const supabase = await createSupabaseServerClient();
   const { data: member } = await supabase
     .from('members')
-    .select('id, full_name')
+    .select('id, full_name, phone, email')
     .eq('id', parsed.data.memberId)
     .eq('gym_id', auth.context.activeGym.id)
     .maybeSingle();
@@ -189,6 +189,9 @@ export async function POST(request: NextRequest) {
       trial_id: trial.id,
       member_id: member.id,
       member_name: member.full_name,
+      member_phone: member.phone,
+      member_email: member.email,
+      gym_name: auth.context.activeGym.name,
       start_date: trial.start_date,
       end_date: trial.end_date,
     },

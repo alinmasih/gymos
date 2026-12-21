@@ -316,6 +316,15 @@ export type TrialRow = {
   status: 'upcoming' | 'active' | 'expired' | 'converted' | 'cancelled';
   notes: string | null;
   converted_membership_id: string | null;
+  follow_up_status:
+    | 'none'
+    | 'awaiting_response'
+    | 'no_response'
+    | 'converted'
+    | 'declined';
+  trial_ended_notified_at: string | null;
+  last_follow_up_at: string | null;
+  follow_up_count: number;
   created_by: string | null;
   created_at: string;
   updated_at: string;
@@ -330,6 +339,15 @@ export type TrialInsert = {
   status?: 'upcoming' | 'active' | 'expired' | 'converted' | 'cancelled';
   notes?: string | null;
   converted_membership_id?: string | null;
+  follow_up_status?:
+    | 'none'
+    | 'awaiting_response'
+    | 'no_response'
+    | 'converted'
+    | 'declined';
+  trial_ended_notified_at?: string | null;
+  last_follow_up_at?: string | null;
+  follow_up_count?: number;
   created_by?: string | null;
   created_at?: string;
   updated_at?: string;
@@ -341,6 +359,15 @@ export type TrialUpdate = {
   status?: 'upcoming' | 'active' | 'expired' | 'converted' | 'cancelled';
   notes?: string | null;
   converted_membership_id?: string | null;
+  follow_up_status?:
+    | 'none'
+    | 'awaiting_response'
+    | 'no_response'
+    | 'converted'
+    | 'declined';
+  trial_ended_notified_at?: string | null;
+  last_follow_up_at?: string | null;
+  follow_up_count?: number;
   updated_at?: string;
 };
 
@@ -359,6 +386,7 @@ export type MembershipRow = {
   status: 'pending_payment' | 'active' | 'expired' | 'cancelled';
   activation_mode: 'offline_paid' | 'online_pending';
   renewed_from_id: string | null;
+  renewal_reminder_sent_at: string | null;
   created_by: string | null;
   created_at: string;
   updated_at: string;
@@ -379,6 +407,7 @@ export type MembershipInsert = {
   status?: 'pending_payment' | 'active' | 'expired' | 'cancelled';
   activation_mode?: 'offline_paid' | 'online_pending';
   renewed_from_id?: string | null;
+  renewal_reminder_sent_at?: string | null;
   created_by?: string | null;
   created_at?: string;
   updated_at?: string;
@@ -388,6 +417,7 @@ export type MembershipUpdate = {
   start_date?: string;
   end_date?: string;
   status?: 'pending_payment' | 'active' | 'expired' | 'cancelled';
+  renewal_reminder_sent_at?: string | null;
   updated_at?: string;
 };
 
@@ -427,6 +457,8 @@ export type PaymentRow = {
   razorpay_payment_link_url: string | null;
   razorpay_payment_id: string | null;
   notes: string | null;
+  last_reminder_sent_at: string | null;
+  reminder_count: number;
   created_by: string | null;
   created_at: string;
   paid_at: string | null;
@@ -458,6 +490,8 @@ export type PaymentInsert = {
   razorpay_payment_link_url?: string | null;
   razorpay_payment_id?: string | null;
   notes?: string | null;
+  last_reminder_sent_at?: string | null;
+  reminder_count?: number;
   created_by?: string | null;
   created_at?: string;
   paid_at?: string | null;
@@ -477,6 +511,8 @@ export type PaymentUpdate = {
   razorpay_payment_link_url?: string | null;
   razorpay_payment_id?: string | null;
   notes?: string | null;
+  last_reminder_sent_at?: string | null;
+  reminder_count?: number;
   paid_at?: string | null;
   updated_at?: string;
 };

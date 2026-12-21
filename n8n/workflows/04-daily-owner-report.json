@@ -1,0 +1,72 @@
+{
+  "name": "GymOS - 04 Daily Owner Report (Gmail)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 21 * * *"
+            }
+          ]
+        }
+      },
+      "id": "cron-daily-9pm",
+      "name": "Daily 9 PM IST",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://gymos.alinmasih.site/api/integrations/n8n/daily-owner-report",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {}
+      },
+      "id": "fetch-owner-report",
+      "name": "Fetch Daily Owner Report",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [460, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const reports = $input.first().json.reports || [];\nreturn reports.filter(r => r.owner_email).map(r => ({ json: r }));"
+      },
+      "id": "split-gym-reports",
+      "name": "Split Per-Gym Reports",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [700, 300]
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.owner_email }}",
+        "subject": "=Daily Gym Report — {{ $json.gym_name }} ({{ $json.date }})",
+        "emailType": "html",
+        "message": "=<h2>Daily Gym Report — {{ $json.gym_name }}</h2><p><strong>Date:</strong> {{ $json.date }}</p><ul><li><strong>New Trials Today:</strong> {{ $json.new_trials_count }}</li><li><strong>Trial → Member Today:</strong> {{ $json.trial_conversions_count }}</li><li><strong>Trial No Response (Total):</strong> {{ $json.trial_no_response_count }}</li><li><strong>Expiring (2d) / Expired Today:</strong> {{ $json.expiring_soon_count }} / {{ $json.expired_today_count }}</li><li><strong>Fees Paid Today:</strong> {{ $json.currency }} {{ $json.fees_paid_today_total }} ({{ $json.fees_paid_today_count }} payments)</li></ul>",
+        "options": {}
+      },
+      "id": "gmail-owner-report",
+      "name": "Gmail - Daily Owner Report",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [940, 300]
+    }
+  ],
+  "connections": {
+    "Daily 9 PM IST": {
+      "main": [[{ "node": "Fetch Daily Owner Report", "type": "main", "index": 0 }]]
+    },
+    "Fetch Daily Owner Report": {
+      "main": [[{ "node": "Split Per-Gym Reports", "type": "main", "index": 0 }]]
+    },
+    "Split Per-Gym Reports": {
+      "main": [[{ "node": "Gmail - Daily Owner Report", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": { "timezone": "Asia/Kolkata" }
+}

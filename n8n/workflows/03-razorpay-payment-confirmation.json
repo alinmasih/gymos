@@ -1,0 +1,68 @@
+{
+  "name": "GymOS - 03 Razorpay Payment Confirmation (Gmail)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "gymos-payment-events",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "webhook-payment",
+      "name": "GymOS Payment Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [240, 300],
+      "webhookId": "gymos-payment-events"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "={{ $json.body.event }}",
+              "operation": "equals",
+              "value2": "payment.successful"
+            },
+            {
+              "value1": "={{ $json.body.data.member_email }}",
+              "operation": "isNotEmpty"
+            }
+          ]
+        }
+      },
+      "id": "if-payment-successful",
+      "name": "Is payment.successful with email?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [460, 300]
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.body.data.member_email }}",
+        "subject": "=Payment Confirmed — {{ $json.body.data.currency }} {{ $json.body.data.amount }} ({{ $json.body.data.gym_name || 'GymOS' }})",
+        "emailType": "html",
+        "message": "=<p>Hi <strong>{{ $json.body.data.member_name || 'Member' }}</strong>,</p><p>Thank you! We received your payment of <strong>{{ $json.body.data.currency }} {{ $json.body.data.amount }}</strong> at <strong>{{ $json.body.data.gym_name || 'our gym' }}</strong>.</p><p><a href=\"{{ $json.body.data.receipt_url || 'https://gymos.alinmasih.site/receipts' }}\">View / Download Your Receipt</a></p>",
+        "options": {}
+      },
+      "id": "gmail-payment-receipt",
+      "name": "Gmail - Payment Confirmation",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [720, 240]
+    }
+  ],
+  "connections": {
+    "GymOS Payment Webhook": {
+      "main": [
+        [{ "node": "Is payment.successful with email?", "type": "main", "index": 0 }]
+      ]
+    },
+    "Is payment.successful with email?": {
+      "main": [
+        [{ "node": "Gmail - Payment Confirmation", "type": "main", "index": 0 }]
+      ]
+    }
+  },
+  "settings": { "timezone": "Asia/Kolkata" }
+}

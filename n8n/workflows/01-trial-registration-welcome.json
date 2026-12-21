@@ -1,0 +1,68 @@
+{
+  "name": "GymOS - 01 Trial Registration Welcome (Gmail)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "gymos-events",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "webhook-trigger",
+      "name": "GymOS Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [240, 300],
+      "webhookId": "gymos-events"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "={{ $json.body.event }}",
+              "operation": "equals",
+              "value2": "trial.created"
+            },
+            {
+              "value1": "={{ $json.body.data.member_email }}",
+              "operation": "isNotEmpty"
+            }
+          ]
+        }
+      },
+      "id": "if-trial-created",
+      "name": "Is trial.created with email?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [460, 300]
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.body.data.member_email }}",
+        "subject": "=Welcome to {{ $json.body.data.gym_name || 'our gym' }} — Your Free Trial is Active!",
+        "emailType": "html",
+        "message": "=<p>Hi <strong>{{ $json.body.data.member_name }}</strong>,</p><p>Welcome to <strong>{{ $json.body.data.gym_name || 'our gym' }}</strong>! Your free trial is active from <strong>{{ $json.body.data.start_date }}</strong> to <strong>{{ $json.body.data.end_date }}</strong>.</p><p>We look forward to seeing you!</p>",
+        "options": {}
+      },
+      "id": "send-gmail-welcome",
+      "name": "Gmail - Trial Welcome",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [720, 240]
+    }
+  ],
+  "connections": {
+    "GymOS Webhook": {
+      "main": [
+        [{ "node": "Is trial.created with email?", "type": "main", "index": 0 }]
+      ]
+    },
+    "Is trial.created with email?": {
+      "main": [
+        [{ "node": "Gmail - Trial Welcome", "type": "main", "index": 0 }]
+      ]
+    }
+  },
+  "settings": { "timezone": "Asia/Kolkata" }
+}

@@ -226,11 +226,18 @@ export async function POST(request: NextRequest) {
           })
           .eq('id', paymentRow.id);
 
-        const { data: gym } = await admin
-          .from('gyms')
-          .select('timezone')
-          .eq('id', gymId)
-          .maybeSingle();
+        const [{ data: gym }, { data: member }] = await Promise.all([
+          admin
+            .from('gyms')
+            .select('name, timezone')
+            .eq('id', gymId)
+            .maybeSingle(),
+          admin
+            .from('members')
+            .select('full_name, phone, email')
+            .eq('id', paymentRow.member_id)
+            .maybeSingle(),
+        ]);
 
         const today = getTodayInTimezone({
           timezone: gym?.timezone ?? 'Asia/Kolkata',
@@ -257,7 +264,7 @@ export async function POST(request: NextRequest) {
 
             await admin
               .from('trials')
-              .update({ status: 'converted' })
+              .update({ status: 'converted', follow_up_status: 'converted' })
               .eq('gym_id', gymId)
               .eq('converted_membership_id', paymentRow.membership_id);
           }
@@ -289,15 +296,22 @@ export async function POST(request: NextRequest) {
           },
         });
 
+        const appUrl = getServerEnv().NEXT_PUBLIC_APP_URL;
+
         await dispatchAutomationEvent({
           gymId,
           eventType: 'payment.successful',
           data: {
             payment_id: paymentRow.id,
             member_id: paymentRow.member_id,
+            member_name: member?.full_name ?? null,
+            member_phone: member?.phone ?? null,
+            member_email: member?.email ?? null,
+            gym_name: gym?.name ?? null,
             amount: nextPaidAmount,
             currency: paymentRow.currency,
             razorpay_payment_id: razorpayPaymentId,
+            receipt_url: receipt ? `${appUrl}/receipts/${receipt.id}` : null,
           },
         });
 
@@ -308,8 +322,14 @@ export async function POST(request: NextRequest) {
             data: {
               receipt_id: receipt.id,
               receipt_number: receipt.receipt_number,
+              receipt_url: `${appUrl}/receipts/${receipt.id}`,
               payment_id: paymentRow.id,
               member_id: paymentRow.member_id,
+              member_name: member?.full_name ?? null,
+              member_phone: member?.phone ?? null,
+              gym_name: gym?.name ?? null,
+              amount: nextPaidAmount,
+              currency: paymentRow.currency,
             },
           });
         }

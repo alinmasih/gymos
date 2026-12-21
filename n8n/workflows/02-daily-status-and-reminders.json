@@ -1,0 +1,240 @@
+{
+  "name": "GymOS - 02 Daily Status, Trial Conversion & Reminders (Gmail)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 9 * * *"
+            }
+          ]
+        }
+      },
+      "id": "cron-daily-9am",
+      "name": "Daily 9 AM IST",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [200, 400]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://gymos.alinmasih.site/api/integrations/n8n/daily-sync",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {}
+      },
+      "id": "call-daily-sync",
+      "name": "GymOS Daily Sync",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [420, 400]
+    },
+    {
+      "parameters": {
+        "jsCode": "const res = $input.first().json;\nreturn (res.newly_expired_trials || []).filter(i => i.member_email).map(item => ({ json: item }));"
+      },
+      "id": "split-trial-ended",
+      "name": "Split Newly Expired Trials",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [680, 120]
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.member_email }}",
+        "subject": "=Your {{ $json.gym_name }} trial has ended — Ready to join full-time?",
+        "emailType": "html",
+        "message": "=<p>Hi <strong>{{ $json.member_name }}</strong>,</p><p>Your free trial at <strong>{{ $json.gym_name }}</strong> ended on {{ $json.end_date }}. Are you willing to enroll full-time?</p><p><a href=\"{{ $json.enroll_url }}\">Click here to choose a membership plan and pay online</a>.</p>",
+        "options": {}
+      },
+      "id": "gmail-trial-ended",
+      "name": "Gmail - Trial Ended Enroll",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [920, 120]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://gymos.alinmasih.site/api/integrations/n8n/mark-notified",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"type\": \"trial_ended\",\n  \"gymId\": \"{{ $('Split Newly Expired Trials').item.json.gym_id }}\",\n  \"id\": \"{{ $('Split Newly Expired Trials').item.json.trial_id }}\"\n}",
+        "options": {}
+      },
+      "id": "mark-trial-ended",
+      "name": "Mark Trial Ended Notified",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1160, 120]
+    },
+    {
+      "parameters": {
+        "jsCode": "const res = $input.first().json;\nreturn (res.no_response_follow_ups || []).filter(i => i.member_email).map(item => ({ json: item }));"
+      },
+      "id": "split-no-response",
+      "name": "Split No-Response Follow-ups",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [680, 320]
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.member_email }}",
+        "subject": "=Join {{ $json.gym_name }} Full-Time — Select Your Plan",
+        "emailType": "html",
+        "message": "=<p>Hi <strong>{{ $json.member_name }}</strong>,</p><p>We'd love to have you continue your fitness journey at <strong>{{ $json.gym_name }}</strong>! (Follow-up {{ $json.follow_up_count + 1 }}/5)</p><p><a href=\"{{ $json.enroll_url }}\">Select your membership plan and pay online here</a>.</p>",
+        "options": {}
+      },
+      "id": "gmail-no-response",
+      "name": "Gmail - Daily Trial Follow-up",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [920, 320]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://gymos.alinmasih.site/api/integrations/n8n/mark-notified",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"type\": \"trial_follow_up\",\n  \"gymId\": \"{{ $('Split No-Response Follow-ups').item.json.gym_id }}\",\n  \"id\": \"{{ $('Split No-Response Follow-ups').item.json.trial_id }}\"\n}",
+        "options": {}
+      },
+      "id": "mark-trial-followup",
+      "name": "Mark Trial Follow-up Sent",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1160, 320]
+    },
+    {
+      "parameters": {
+        "jsCode": "const res = $input.first().json;\nreturn (res.expiring_memberships_2d || []).filter(i => i.member_email).map(item => ({ json: item }));"
+      },
+      "id": "split-expiring-2d",
+      "name": "Split Expiring in 2 Days",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [680, 520]
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.member_email }}",
+        "subject": "=Renewal Reminder: Your {{ $json.gym_name }} membership expires in 2 days",
+        "emailType": "html",
+        "message": "=<p>Hi <strong>{{ $json.member_name }}</strong>,</p><p>Your <strong>{{ $json.plan_name }}</strong> membership at <strong>{{ $json.gym_name }}</strong> expires in 2 days (on <strong>{{ $json.end_date }}</strong>).</p><p><a href=\"{{ $json.renewal_url }}\">Click here to renew and pay online</a>.</p>",
+        "options": {}
+      },
+      "id": "gmail-renewal-2d",
+      "name": "Gmail - 2-Day Renewal Reminder",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [920, 520]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://gymos.alinmasih.site/api/integrations/n8n/mark-notified",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"type\": \"membership_renewal_2d\",\n  \"gymId\": \"{{ $('Split Expiring in 2 Days').item.json.gym_id }}\",\n  \"id\": \"{{ $('Split Expiring in 2 Days').item.json.membership_id }}\"\n}",
+        "options": {}
+      },
+      "id": "mark-renewal-2d",
+      "name": "Mark 2-Day Renewal Sent",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1160, 520]
+    },
+    {
+      "parameters": {
+        "jsCode": "const res = $input.first().json;\nreturn (res.pending_payments_3d || []).filter(i => i.member_email).map(item => ({ json: item }));"
+      },
+      "id": "split-pending-3d",
+      "name": "Split Pending Payments (3d)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [680, 720]
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.member_email }}",
+        "subject": "=Payment Reminder: {{ $json.currency }} {{ $json.amount }} pending at {{ $json.gym_name }}",
+        "emailType": "html",
+        "message": "=<p>Hi <strong>{{ $json.member_name }}</strong>,</p><p>You have a pending payment of <strong>{{ $json.currency }} {{ $json.amount }}</strong> at <strong>{{ $json.gym_name }}</strong>.</p><p><a href=\"{{ $json.payment_link_url }}\">Complete your payment securely via Razorpay</a>.</p>",
+        "options": {}
+      },
+      "id": "gmail-pending-3d",
+      "name": "Gmail - 3-Day Payment Reminder",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [920, 720]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://gymos.alinmasih.site/api/integrations/n8n/mark-notified",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"type\": \"payment_reminder_3d\",\n  \"gymId\": \"{{ $('Split Pending Payments (3d)').item.json.gym_id }}\",\n  \"id\": \"{{ $('Split Pending Payments (3d)').item.json.payment_id }}\"\n}",
+        "options": {}
+      },
+      "id": "mark-pending-3d",
+      "name": "Mark Payment Reminder Sent",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1160, 720]
+    }
+  ],
+  "connections": {
+    "Daily 9 AM IST": {
+      "main": [[{ "node": "GymOS Daily Sync", "type": "main", "index": 0 }]]
+    },
+    "GymOS Daily Sync": {
+      "main": [
+        [
+          { "node": "Split Newly Expired Trials", "type": "main", "index": 0 },
+          { "node": "Split No-Response Follow-ups", "type": "main", "index": 0 },
+          { "node": "Split Expiring in 2 Days", "type": "main", "index": 0 },
+          { "node": "Split Pending Payments (3d)", "type": "main", "index": 0 }
+        ]
+      ]
+    },
+    "Split Newly Expired Trials": {
+      "main": [[{ "node": "Gmail - Trial Ended Enroll", "type": "main", "index": 0 }]]
+    },
+    "Gmail - Trial Ended Enroll": {
+      "main": [[{ "node": "Mark Trial Ended Notified", "type": "main", "index": 0 }]]
+    },
+    "Split No-Response Follow-ups": {
+      "main": [[{ "node": "Gmail - Daily Trial Follow-up", "type": "main", "index": 0 }]]
+    },
+    "Gmail - Daily Trial Follow-up": {
+      "main": [[{ "node": "Mark Trial Follow-up Sent", "type": "main", "index": 0 }]]
+    },
+    "Split Expiring in 2 Days": {
+      "main": [[{ "node": "Gmail - 2-Day Renewal Reminder", "type": "main", "index": 0 }]]
+    },
+    "Gmail - 2-Day Renewal Reminder": {
+      "main": [[{ "node": "Mark 2-Day Renewal Sent", "type": "main", "index": 0 }]]
+    },
+    "Split Pending Payments (3d)": {
+      "main": [[{ "node": "Gmail - 3-Day Payment Reminder", "type": "main", "index": 0 }]]
+    },
+    "Gmail - 3-Day Payment Reminder": {
+      "main": [[{ "node": "Mark Payment Reminder Sent", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": { "timezone": "Asia/Kolkata" }
+}

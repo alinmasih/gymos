@@ -9,6 +9,13 @@ export type TrialStatus =
   | 'converted'
   | 'cancelled';
 
+export type TrialFollowUpStatus =
+  | 'none'
+  | 'awaiting_response'
+  | 'no_response'
+  | 'converted'
+  | 'declined';
+
 export type MembershipStatus =
   | 'pending_payment'
   | 'active'
